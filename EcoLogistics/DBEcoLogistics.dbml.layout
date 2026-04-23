@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="DataClasses1">
+  <DataContextMoniker Name="/DataClasses1DataContext" />
+  <nestedChildShapes>
+    <classShape Id="1901c57d-4745-4c8d-9b80-c786836c0b9b" absoluteBounds="0.75, 5.375, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/DataClasses1DataContext/Category" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a2de249c-cc90-43aa-9b64-9ba58f77b066" absoluteBounds="0.765, 5.835, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="23b243ed-abf4-48e1-9d47-213f943746bb" absoluteBounds="6.75, 4.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/DataClasses1DataContext/User" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a9fcf393-8680-4e71-968a-a72185842565" absoluteBounds="6.765, 5.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9027464b-6c0b-4366-9c0b-1103aadb7eba" absoluteBounds="6.25, 0.875, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/DataClasses1DataContext/Shipment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d4d508d5-2ac4-44bd-b278-37c2121862fe" absoluteBounds="6.265, 1.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1e7b6db2-cc20-4326-9d69-891fea4d503e" absoluteBounds="3.5, 5.375, 2, 1.1939925130208326">
+      <DataClassMoniker Name="/DataClasses1DataContext/ShipmentStatus" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5a70cd04-df11-4f74-beff-f7c701b00875" absoluteBounds="3.515, 5.835, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="67642c6e-32f8-450f-b871-504e9d40deea" absoluteBounds="3.5, 1, 2, 1.9631982421875003">
+      <DataClassMoniker Name="/DataClasses1DataContext/Truck" />
+      <nestedChildShapes>
+        <elementListCompartment Id="dc8cbc9e-df8f-4389-b8c9-e2813a80a58e" absoluteBounds="3.515, 1.46, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="56a49c0e-0cd4-41ba-831b-4f36251a5f3f" absoluteBounds="0.75, 1.375, 2, 1.1939925130208335">
+      <DataClassMoniker Name="/DataClasses1DataContext/TruckStatus" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3afceee3-6d6f-430a-8407-29a51ee8e78a" absoluteBounds="0.765, 1.835, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 6.4800439453125); (6.46875 : 6.4800439453125); (6.46875 : 3.03049967447917)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/ShipmentStatus/ShipmentStatus_Shipment" />
+      <nodes>
+        <classShapeMoniker Id="1e7b6db2-cc20-4326-9d69-891fea4d503e" />
+        <classShapeMoniker Id="9027464b-6c0b-4366-9c0b-1103aadb7eba" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 1.98159912109375); (6.25 : 1.98159912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/Truck/Truck_Shipment" />
+      <nodes>
+        <classShapeMoniker Id="67642c6e-32f8-450f-b871-504e9d40deea" />
+        <classShapeMoniker Id="9027464b-6c0b-4366-9c0b-1103aadb7eba" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 5.375); (3.125 : 5); (3.125 : 1.98159912109375); (3.5 : 1.98159912109375)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/Category/Category_Truck" />
+      <nodes>
+        <classShapeMoniker Id="1901c57d-4745-4c8d-9b80-c786836c0b9b" />
+        <classShapeMoniker Id="67642c6e-32f8-450f-b871-504e9d40deea" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 1.61579956054688); (3.5 : 1.61579956054688)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/TruckStatus/TruckStatus_Truck" />
+      <nodes>
+        <classShapeMoniker Id="56a49c0e-0cd4-41ba-831b-4f36251a5f3f" />
+        <classShapeMoniker Id="67642c6e-32f8-450f-b871-504e9d40deea" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="EcoLogistics" Class="DataClasses1DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=LAPTOP-8NDNTV58\MSSQLSERVER01;Initial Catalog=EcoLogistics;Integrated Security=True;Trust Server Certificate=True" SettingsObjectName="EcoLogistics.Properties.Settings" SettingsPropertyName="EcoLogisticsConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Categories" Member="Categories">
+    <Type Name="Category">
+      <Column Name="CategoryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CategoryName" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RatePerKM" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Category_Truck" Member="Trucks" ThisKey="CategoryId" OtherKey="CategoryId" Type="Truck" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Users" Member="Users">
+    <Type Name="User">
+      <Column Name="UserId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Role" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Shipments" Member="Shipments">
+    <Type Name="Shipment">
+      <Column Name="ShipmentId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TruckId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StatusId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ShipmentDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Distance" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Weight" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Cost" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="ShipmentStatus_Shipment" Member="ShipmentStatus" ThisKey="StatusId" OtherKey="StatusId" Type="ShipmentStatus" IsForeignKey="true" />
+      <Association Name="Truck_Shipment" Member="Truck" ThisKey="TruckId" OtherKey="TruckId" Type="Truck" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ShipmentStatus" Member="ShipmentStatus">
+    <Type Name="ShipmentStatus">
+      <Column Name="StatusId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StatusName" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Association Name="ShipmentStatus_Shipment" Member="Shipments" ThisKey="StatusId" OtherKey="StatusId" Type="Shipment" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Trucks" Member="Trucks">
+    <Type Name="Truck">
+      <Column Name="TruckId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CategoryId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StatusId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LicensePlate" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DriverName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TaxExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="Truck_Shipment" Member="Shipments" ThisKey="TruckId" OtherKey="TruckId" Type="Shipment" />
+      <Association Name="Category_Truck" Member="Category" ThisKey="CategoryId" OtherKey="CategoryId" Type="Category" IsForeignKey="true" />
+      <Association Name="TruckStatus_Truck" Member="TruckStatus" ThisKey="StatusId" OtherKey="StatusId" Type="TruckStatus" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TruckStatus" Member="TruckStatus">
+    <Type Name="TruckStatus">
+      <Column Name="StatusId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StatusName" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Association Name="TruckStatus_Truck" Member="Trucks" ThisKey="StatusId" OtherKey="StatusId" Type="Truck" />
+    </Type>
+  </Table>
+</Database>
